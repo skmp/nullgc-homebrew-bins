@@ -32,3 +32,12 @@ It links libogc and zlib (inflate 1.2.5). Their sources are not here; upstream d
 | `swiss/Licenses/` | `swiss_r2174/Licenses/` from the release tarball | |
 
 Swiss is built in the `ghcr.io/extremscorner/libogc2:latest` container (its `.github/workflows/continuous-integration-workflow.yml`) and links libogc2 and devkitPro/extremscorner portlibs: libdvm, libpsoarchive, libdeflate, libiconv, libmad, libsmb2, uchardet, xxhash, zlib-ng. Their sources are not here. The release pins no versions for them; the licenses are in `swiss/Licenses/`.
+
+## GPL compliance: partial
+
+The DOLs are unmodified upstream builds. This repo has the sources of the programs themselves, but not of every library linked into them, so it does not hold the complete corresponding source of either DOL:
+
+- `swiss_r2174.dol` statically links libmad (GPLv2), libsmb2, libiconv and libpsoarchive (LGPL-2.1), and uchardet (MPL-1.1), along with libogc2 and the other portlibs listed above. None of their sources are here, and upstream does not record which versions went into the build.
+- `240pSuite-1.10b.dol` links libogc and zlib. Their sources are not here either, and the libogc release is unknown.
+
+The exact library versions would have to come from the upstream authors (emukidid/extremscorner for Swiss, Artemio Urbina for 240p). Until then, take those sources from the upstream projects.
